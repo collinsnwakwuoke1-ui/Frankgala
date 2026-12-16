@@ -68,6 +68,7 @@ h2.big{font:500 clamp(2.2rem,6vw,4.4rem)/1.05 var(--serif);margin:16px 0 24px;ma
 .face small{font:800 .7rem var(--sans);letter-spacing:.16em;color:var(--gold)}.face:nth-child(3) small{color:var(--ink)}
 .face b{font:700 1.4rem/1.1 var(--serif);overflow-wrap:anywhere}.face span{font-size:.8rem;opacity:.85}
 @media(max-width:599px){.car{height:350px;margin-inline:-20px;overflow:hidden}.ring{top:38px;width:170px;height:260px;margin-left:-85px}.face{padding:15px 11px}.face small{font-size:.58rem;letter-spacing:.1em}.face b{font-size:1.05rem;line-height:1.08}.face span{font-size:.7rem}.ctl{margin-top:0}.panel{margin-top:24px;padding:22px}}
+@media(max-width:599px){.ring .face{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease}.ring .face.is-active{opacity:1;visibility:visible;pointer-events:auto}}
 .ctl{display:flex;justify-content:center;gap:16px;margin-top:8px}
 .ctl button{min-width:48px;min-height:48px;border-radius:50%;border:1px solid var(--navy);background:var(--navy);color:var(--ivory);font-size:1.2rem;cursor:pointer}
 .panel{margin-top:32px;padding:32px;background:var(--ink);color:var(--ivory);border-left:4px solid var(--gold)}
@@ -395,10 +396,11 @@ $("#dx").onclick=function(){dlg.close()};dlg.onclose=function(){last&&last.focus
 var ring=$("#ring"),ang2=0,idxD=0,panel=$("#panel");
 DIV.forEach(function(d,i){var b=document.createElement("button");b.className="face";b.style.setProperty("--i",i);b.innerHTML="<small>"+d.s.toUpperCase()+"</small><b>"+d.n+"</b><span>Tap to explore</span>";if(d.img){b.classList.add("im");b.style.backgroundImage="linear-gradient(180deg,rgba(10,14,28,.2),rgba(10,14,28,.9)),url("+IMG[d.img]+")"}b.onclick=function(){go(((i-idxD+15)%10)-5)};ring.appendChild(b)});
 function setR(){var radius=innerWidth<600?Math.max(300,Math.min(340,innerWidth*.88)):340;document.documentElement.style.setProperty("--R",radius+"px")}setR();addEventListener("resize",setR);
-function go(step){ang2+=step*36;idxD=(((idxD+step)%10)+10)%10;ring.style.transform="translateZ(calc(var(--R) * -1)) rotateY("+(-ang2)+"deg)";show(idxD)}
+function setActiveFace(){Array.prototype.forEach.call(ring.children,function(face,i){face.classList.toggle("is-active",i===idxD)})}
+ function go(step){ang2+=step*36;idxD=(((idxD+step)%10)+10)%10;setActiveFace();ring.style.transform="translateZ(calc(var(--R) * -1)) rotateY("+(-ang2)+"deg)";show(idxD)}
 function show(i){var d=DIV[i];panel.className="panel r in"+(d.img?" has":"");
  panel.innerHTML=(d.img?"<div><img class='pimg' alt='' src='"+IMG[d.img]+"'><p class='pcap'>Pillar image</p></div>":"")+"<div><h3>"+d.n+"</h3><p style='max-width:56ch;margin-bottom:16px'>"+d.d+"</p><ul>"+d.p.map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul><div class='cta'><a class='btn' href='#contact' id='enq'>Make an Enquiry</a></div></div>";$("#enq").onclick=function(){buildForm($("#form"),d.svc,"c")}}
-ring.style.transform="translateZ(calc(var(--R) * -1))";show(0);
+ring.style.transform="translateZ(calc(var(--R) * -1))";setActiveFace();show(0);
 
 /* ===== Published site content from Empire Control ===== */
 var CMS_URL="https://bwgrvtrhnmllovafduyn.supabase.co";
