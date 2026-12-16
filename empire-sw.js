@@ -1,4 +1,4 @@
-const CACHE="frankgala-empire-control-v1";
+const CACHE="frankgala-empire-control-v2";
 const SHELL=["/empire-control","/admin.html","/empire.webmanifest","/empire-icon.svg"];
 self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim()))});
