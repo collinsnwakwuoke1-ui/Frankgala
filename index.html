@@ -332,6 +332,18 @@ footer{padding:48px 0;border-top:1px solid rgba(144,151,173,.4);color:var(--grey
   .ring, .cube, .mark span, .program-status.live::before { animation: none !important; transition: none !important; }
   body.mobile-pillar-layout .ring .face.is-active { animation: none !important; }
 }
+
+/* Independent mobile pillar card: avoids all 3D face transforms */
+@media(max-width:860px){
+  .car{height:clamp(260px,70vw,320px)!important;max-width:560px!important;margin:0 auto!important;overflow:hidden!important;perspective:none!important}
+  #ring{display:none!important}
+  #mobilePillarCard{display:flex!important;position:relative!important;inset:auto!important;width:100%!important;height:100%!important;margin:0!important;padding:clamp(20px,5vw,30px)!important;border:1px solid var(--gold)!important;border-radius:4px!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-end!important;gap:14px!important;text-align:left!important;color:#fff!important;background-color:var(--navy)!important;background-size:cover!important;background-position:center!important;box-shadow:0 12px 30px rgba(10,14,28,.16)!important;transform:none!important;opacity:1!important;visibility:visible!important;white-space:normal!important}
+  #mobilePillarCard .mp-kicker{font:600 .72rem/1.3 var(--sans);letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+  #mobilePillarCard .mp-title{font:400 clamp(1.6rem,6vw,2.15rem)/1.12 var(--serif);max-width:19ch;overflow-wrap:anywhere}
+  #mobilePillarCard .mp-hint{font:400 .92rem/1.4 var(--sans);color:rgba(255,255,255,.82)}
+}
+@media(min-width:861px){#mobilePillarCard{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -364,7 +376,7 @@ footer{padding:48px 0;border-top:1px solid rgba(144,151,173,.4);color:var(--grey
 <section class="sec empire" id="empire"><div class="wrap">
 <span class="eyebrow r">The Empire · Ten pillars</span>
 <h2 class="big r">Turn the ring. Choose a pillar.</h2>
-<div class="car" id="car"><div class="ring" id="ring"></div></div>
+<div class="car" id="car"><div class="ring" id="ring"></div><button id="mobilePillarCard" class="mobile-pillar-card" type="button" aria-label="Open selected pillar"></button></div>
 <div class="ctl"><button id="prev" aria-label="Previous division">‹</button><button id="next" aria-label="Next division">›</button></div>
 <div class="panel" id="panel" aria-live="polite"></div>
 </div></section>
@@ -586,7 +598,7 @@ function setActiveFace(){Array.prototype.forEach.call(ring.children,function(fac
 function applyPillarLayout(){var mobile=isMobilePillar();document.body.classList.toggle("mobile-pillar-layout",mobile);if(mobile){ring.style.transform="none"}else{ring.style.transform="translateZ(calc(var(--R) * -1)) rotateY("+(-ang2)+"deg)"}setActiveFace()}
 function setR(){var radius=340;document.documentElement.style.setProperty("--R",radius+"px");applyPillarLayout()}setR();addEventListener("resize",setR,{passive:true});
 function go(step){ang2+=step*36;idxD=(((idxD+step)%10)+10)%10;setActiveFace();if(!isMobilePillar())ring.style.transform="translateZ(calc(var(--R) * -1)) rotateY("+(-ang2)+"deg)";show(idxD)}
-function show(i){var d=DIV[i];panel.className="panel r in"+(d.img?" has":"");
+function show(i){var d=DIV[i];var mobileCard=$("#mobilePillarCard");if(mobileCard){mobileCard.innerHTML="<span class=\"mp-kicker\">"+cmsText(d.s.toUpperCase())+"</span><span class=\"mp-title\">"+cmsText(d.n)+"</span><span class=\"mp-hint\">Tap to explore</span>";mobileCard.style.backgroundImage=d.img?"linear-gradient(180deg,rgba(10,14,28,.12),rgba(10,14,28,.88)),url("+JSON.stringify(IMG[d.img])+")":"linear-gradient(145deg,var(--navy),var(--navy2))";mobileCard.onclick=function(){var next=(idxD+1)%DIV.length;go(1)}}panel.className="panel r in"+(d.img?" has":"");
  panel.innerHTML=(d.img?"<div><img class='pimg' alt='' src='"+IMG[d.img]+"'><p class='pcap'>Pillar image</p></div>":"")+"<div><h3>"+d.n+"</h3><p style='max-width:56ch;margin-bottom:16px'>"+d.d+"</p><ul>"+d.p.map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul><div class='cta'><a class='btn' href='#contact' id='enq'>Make an Enquiry</a></div></div>";$("#enq").onclick=function(){buildForm($("#form"),d.svc,"c")}}
 applyPillarLayout();show(0);
 
