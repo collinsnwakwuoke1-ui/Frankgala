@@ -280,6 +280,68 @@ footer{padding:48px 0;border-top:1px solid rgba(144,151,173,.4);color:var(--grey
   .ring .face.is-active{animation:none}
 }
 
+
+/* FINAL MOBILE LAYOUT PASS — Dec 2026 */
+@media (max-width:860px){
+  :root{scroll-padding-top:calc(84px + env(safe-area-inset-top,0px))}
+  html,body{max-width:100%;overflow-x:clip}
+  body{font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+  .wrap{width:100%;max-width:100%;padding-left:20px;padding-right:20px}
+  header.nav{top:0;padding-top:env(safe-area-inset-top,0px)}
+  .nav .wrap{min-height:64px;display:flex;align-items:center}
+  .logo{min-width:0;max-width:calc(100% - 90px);font-size:clamp(1rem,3.2vw,1.2rem);white-space:nowrap}
+  .logo img{width:38px;height:38px;object-fit:contain}
+  #menu{min-width:48px;min-height:48px}
+  .nav ul{top:calc(64px + env(safe-area-inset-top,0px));left:0;right:0}
+  .hero .wrap{padding-top:calc(112px + env(safe-area-inset-top,0px));padding-bottom:72px}
+  .sec{scroll-margin-top:calc(84px + env(safe-area-inset-top,0px));padding-block:clamp(56px,9vw,76px)}
+  .sec .wrap{min-width:0}
+  h2.big{font-size:clamp(2rem,7vw,3.2rem);line-height:1.08;max-width:17ch;text-wrap:balance}
+  .empire{padding-top:clamp(76px,11vw,100px)}
+  .empire .eyebrow{display:block;margin-bottom:18px}
+  .empire h2.big{margin:0 0 28px}
+  .car{height:clamp(260px,62vw,340px);width:100%;margin:0 auto;overflow:hidden;perspective:none;touch-action:pan-y}
+  .ring{position:relative!important;left:auto!important;top:0!important;width:min(100%,560px)!important;height:100%!important;margin:0 auto!important;transform:none!important;transform-style:flat!important;transition:none!important}
+  .ring .face{display:none!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;transform:none!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;backface-visibility:visible!important;border-radius:4px;padding:clamp(20px,5vw,32px)!important;box-shadow:0 12px 30px rgba(10,14,28,.16)}
+  .ring .face.is-active{display:flex!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;animation:mobilePillarIn .24s ease both}
+  .ring .face b{font-size:clamp(1.5rem,5vw,2.1rem)!important;line-height:1.12;max-width:19ch;overflow-wrap:break-word}
+  .ring .face small{font-size:.72rem;letter-spacing:.14em}
+  .ring .face span{font-size:.95rem}
+  .ctl{display:flex;justify-content:center;gap:16px;margin:20px auto 0}
+  .ctl button,.rctl button{width:52px;height:52px;min-width:52px;min-height:52px}
+  .panel{grid-template-columns:minmax(0,1fr);margin-top:26px;padding:clamp(18px,4vw,26px);gap:18px;min-width:0}
+  .panel.has{grid-template-columns:minmax(0,1fr)}
+  .pimg{width:100%;max-height:320px;aspect-ratio:16/10;object-fit:cover}
+  .panel h3{font-size:clamp(1.6rem,5vw,2rem);line-height:1.15}
+  .panel ul{padding-left:20px}
+  .rail{max-width:100vw;overscroll-behavior-x:contain}
+  .program-table-wrap{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .program-table{min-width:620px}
+  img,video,iframe{max-width:100%;height:auto}
+  input,select,textarea{font-size:16px}
+  button,a,.chip{touch-action:manipulation}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+}
+@media(max-width:480px){
+  .wrap{padding-left:16px;padding-right:16px}
+  .nav .wrap{min-height:60px}
+  .logo{font-size:.98rem;gap:8px}
+  .logo img{width:34px;height:34px}
+  .hero .wrap{padding-top:calc(104px + env(safe-area-inset-top,0px))}
+  .empire{padding-top:calc(80px + env(safe-area-inset-top,0px))}
+  .empire h2.big{font-size:clamp(2rem,9vw,2.8rem);margin-bottom:24px}
+  .car{height:clamp(250px,68vw,290px)}
+  .ring .face{padding:18px!important}
+  .ring .face b{font-size:clamp(1.4rem,6vw,1.8rem)!important}
+  .panel{padding:18px 16px}
+  .cta .btn{width:100%;justify-content:center}
+  dialog{width:calc(100vw - 24px);max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow:auto}
+  footer .wrap{overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){
+  .ring .face.is-active{animation:none!important}
+}
+
 </style>
 </head>
 <body>
