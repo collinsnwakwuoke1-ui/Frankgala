@@ -334,7 +334,7 @@ footer{padding:48px 0;border-top:1px solid rgba(144,151,173,.4);color:var(--grey
 }
 
 /* Independent mobile pillar card: avoids all 3D face transforms */
-@media(max-width:860px){
+@media(max-width:1024px){
   .car{height:clamp(260px,70vw,320px)!important;max-width:560px!important;margin:0 auto!important;overflow:hidden!important;perspective:none!important}
   #ring{display:none!important}
   #mobilePillarCard{display:flex!important;position:relative!important;inset:auto!important;width:100%!important;height:100%!important;margin:0!important;padding:clamp(20px,5vw,30px)!important;border:1px solid var(--gold)!important;border-radius:4px!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-end!important;gap:14px!important;text-align:left!important;color:#fff!important;background-color:var(--navy)!important;background-size:cover!important;background-position:center!important;box-shadow:0 12px 30px rgba(10,14,28,.16)!important;transform:none!important;opacity:1!important;visibility:visible!important;white-space:normal!important}
@@ -342,7 +342,7 @@ footer{padding:48px 0;border-top:1px solid rgba(144,151,173,.4);color:var(--grey
   #mobilePillarCard .mp-title{font:400 clamp(1.6rem,6vw,2.15rem)/1.12 var(--serif);max-width:19ch;overflow-wrap:anywhere}
   #mobilePillarCard .mp-hint{font:400 .92rem/1.4 var(--sans);color:rgba(255,255,255,.82)}
 }
-@media(min-width:861px){#mobilePillarCard{display:none!important}}
+@media(min-width:1025px){#mobilePillarCard{display:none!important}}
 
 </style>
 </head>
@@ -593,7 +593,7 @@ $("#dx").onclick=function(){dlg.close()};dlg.onclose=function(){last&&last.focus
 /* 3D division ring */
 var ring=$("#ring"),ang2=0,idxD=0,panel=$("#panel");
 DIV.forEach(function(d,i){var b=document.createElement("button");b.className="face";b.style.setProperty("--i",i);b.innerHTML="<small>"+d.s.toUpperCase()+"</small><b>"+d.n+"</b><span>Tap to explore</span>";if(d.img){b.classList.add("im");b.style.backgroundImage="linear-gradient(180deg,rgba(10,14,28,.2),rgba(10,14,28,.9)),url("+IMG[d.img]+")"}b.onclick=function(){go(((i-idxD+15)%10)-5)};ring.appendChild(b)});
-function isMobilePillar(){return window.matchMedia?window.matchMedia("(max-width: 860px)").matches:innerWidth<=860}
+function isMobilePillar(){return window.matchMedia?window.matchMedia("(max-width: 1024px)").matches:innerWidth<=1024}
 function setActiveFace(){Array.prototype.forEach.call(ring.children,function(face,i){face.classList.toggle("is-active",i===idxD);face.setAttribute("aria-pressed",i===idxD?"true":"false")})}
 function applyPillarLayout(){var mobile=isMobilePillar();document.body.classList.toggle("mobile-pillar-layout",mobile);if(mobile){ring.style.transform="none"}else{ring.style.transform="translateZ(calc(var(--R) * -1)) rotateY("+(-ang2)+"deg)"}setActiveFace()}
 function setR(){var radius=340;document.documentElement.style.setProperty("--R",radius+"px");applyPillarLayout()}setR();addEventListener("resize",setR,{passive:true});
